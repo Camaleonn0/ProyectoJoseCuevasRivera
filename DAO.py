@@ -1,7 +1,7 @@
-def insertar_guitarra():
+def insertar_guitarra(id):
     guitarra = {}
     marca = input("Introduce marca: ")
-    while not validarCadena(marca):
+    while not validarCadena(marca): #Se comprueba si la cadena es correcta
        marca = input("Introduce marca: ")
     guitarra["marca"] = marca
 
@@ -19,9 +19,15 @@ def insertar_guitarra():
     #         marca = input("Introduce marca: ")
     return guitarra
 
+#Metodo para reconocer que la cadena sea correcta
 def validarCadena(cadena):
     if cadena != None and not cadena.isdigit():
         return True
     else:
         print("Los caracteres no son correctos")
         return False     
+
+
+def buscar_guitarra(id){
+    
+}

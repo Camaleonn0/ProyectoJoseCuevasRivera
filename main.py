@@ -14,4 +14,6 @@ guitarra2 = {
 
 guitarras = [guitarra1, guitarra2]
 
-for guita 
+for guita in guitarras:
+    if guita["marca"] == "Gibson":
+        print(guita)
