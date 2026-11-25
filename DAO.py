@@ -1,3 +1,23 @@
+def menu():
+    action = ""
+    while not isinstance(action, int):
+        print("1. Añadir Guitarras")
+        print("2. Buscar Guitarras")
+        print("3. Modificar Guitarras")
+        print("4. Eliminar Guitarras")
+        print("5. Mostrar Todas las Guitarras")
+        print("6. Salir")
+        try:
+            action = int(input(""))
+        except ValueError:
+            print("Debes insertar valores entre 1 y 6")
+        else:
+            if action > 0 and action <= 6:
+                return action
+            else:
+                action = ""
+                print("Debes insertar valores entre 1 y 6")
+
 def insertarGuitarra(id):
     guitarra = {}
     guitarra["ID"] = id
@@ -85,4 +105,35 @@ def buscar_guitarra(guitarras):
     else:
         print("No hay guitarras para buscar")
 
+def mostrarTodas(guitarras):
+    for guitarra in guitarras:
+        print("ID: " , guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
+        print("--------------")
 
+def modificarGuitarra(id, guitarras):
+    if len(guitarras)!=0:
+        for guitarra in guitarras:
+            if guitarra["ID"] == id:
+                print("-- Guitarra a Modificar --")
+                print("Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
+                print("---")
+                print("Marca nueva: ")
+                marca = input("")
+                print("Modelo nuevo: ")
+                modelo = input("")
+
+                guitarra["marca"] = marca
+                guitarra["modelo"] = modelo
+                
+    else:
+        print("No hay guitarras para buscar")
+
+def borrarGuitarra(id, guitarras):
+    if len(guitarras)!=0:
+        for guitarra in guitarras:
+            if guitarra["ID"] == id:
+                guitarras.pop(guitarra)
+                break
+                
+    else:
+        print("No hay guitarras para buscar")

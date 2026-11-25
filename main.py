@@ -36,12 +36,18 @@ guitarras = []
 id = 1
 num = 0
 while num != 6:
-    num = menu()
+    num = DAO.menu()
     if num == 1:
         guitarra = DAO.insertarGuitarra(id)
         guitarras.append(guitarra)
         id+=1
     elif num == 2:
         DAO.buscar_guitarra(guitarras)
-    # elif num == 5:
-    #     DAO.mostrarTodas()
+    elif num == 3:
+        guit = DAO.tryIntConvert("")
+        DAO.modificarGuitarra(guit, guitarras)
+    elif num == 4:
+        guit = DAO.tryIntConvert("")
+        DAO.borrarGuitarra(guit, guitarras)
+    elif num == 5:
+        DAO.mostrarTodas(guitarras)
