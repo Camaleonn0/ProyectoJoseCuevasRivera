@@ -132,7 +132,7 @@ def borrarGuitarra(id, guitarras):
     if len(guitarras)!=0:
         for guitarra in guitarras:
             if guitarra["ID"] == id:
-                guitarras.pop(guitarra)
+                guitarras.remove(guitarra)
                 break
                 
     else:
