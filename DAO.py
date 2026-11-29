@@ -22,7 +22,7 @@ def insertarGuitarra(id):
     guitarra = {}
     guitarra["ID"] = id
     marca = input("Introduce marca: ")
-    while not validarCadena(marca): #Se comprueba si la cadena es correcta
+    while not validarCadena(marca): #Se comprueba si la cadena introducida es correcta
        marca = input("Introduce marca: ")
     guitarra["marca"] = marca
 
@@ -46,7 +46,9 @@ def validarCadena(cadena):
         return True
     else:
         print("Los caracteres no son correctos")
-        return False  
+        return False
+
+#Función para convertir String a int forzando a que se inserte un numero finalmente
 def tryIntConvert(num):
     while not isinstance(num, int):
         try:
@@ -55,10 +57,14 @@ def tryIntConvert(num):
             print("Debes insertar numero")
         else:
             return num
-    
+
+def printGuitarra(guitarra):
+    print("")
+    print("ID: ", guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
+    print("--------------")
         
 def buscar_guitarra(guitarras):
-    
+    #Se comprueba que la lista de guitarras tenga contenido para sabes si podemos buscar algo o no
     if len(guitarras)!=0:
         print("")
         print("--- Elige como quieres buscar ---")
@@ -69,46 +75,38 @@ def buscar_guitarra(guitarras):
         print("---------------------------------")
         print("")
         num = tryIntConvert("")
+        # Dependiendo del numero que se le pase permitira al usuario un modo de busqueda u otro
         if num == 1:
             print("Introduce ID")
-            search = tryIntConvert("")
+            search = tryIntConvert("") # Aseguramos que lo que se pase es un numero
             for guitarra in guitarras:
                 if guitarra["ID"] == search:
-                    print("")
-                    print("ID: ", guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
-                    print("--------------")
+                    printGuitarra(guitarra)
         elif num == 2:
             print("Introduce Marca")
             search = input("")
             for guitarra in guitarras:
                 if guitarra["marca"] == search:
-                    
-                    print("ID: ", guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
-                    print("--------------")
+                    printGuitarra(guitarra)
         elif num == 3:
             print("Introduce Modelo")
             search = input("")
             for guitarra in guitarras:
                 if guitarra["modelo"] == search:
-                    
-                    print("ID: " , guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
-                    print("--------------")
+                   printGuitarra(guitarra)
         elif num == 4:
             print("Introduce Marca y Modelo")
             marca = input("Marca: ")
             modelo = input("Modelo: ")
             for guitarra in guitarras:
                 if guitarra["marca"] == marca and guitarra["modelo"] == modelo:
-                    
-                    print("ID: " , guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
-                    print("--------------")
+                   printGuitarra(guitarra)
     else:
         print("No hay guitarras para buscar")
 
 def mostrarTodas(guitarras):
     for guitarra in guitarras:
-        print("ID: " , guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
-        print("--------------")
+       printGuitarra(guitarra)
 
 def modificarGuitarra(id, guitarras):
     if len(guitarras)!=0:

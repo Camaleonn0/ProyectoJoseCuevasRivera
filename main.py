@@ -33,20 +33,23 @@ def menu():
                 action = ""
                 print("Debes insertar valores entre 1 y 6")
 guitarras = []
-id = 1
+id = 1 #Clave unica autoincremental
 num = 0
 while num != 6:
     num = DAO.menu()
     if num == 1:
+        print("Introduce guitarra a insertar")
         guitarra = DAO.insertarGuitarra(id)
         guitarras.append(guitarra)
         id+=1
     elif num == 2:
         DAO.buscar_guitarra(guitarras)
     elif num == 3:
-        guit = DAO.tryIntConvert("")
+        print("Introduce guitarra a modificar")
+        guit = DAO.tryIntConvert("") #Función para forzar que se introduzca un int
         DAO.modificarGuitarra(guit, guitarras)
     elif num == 4:
+        print("Introduce guitarra a borrar")
         guit = DAO.tryIntConvert("")
         DAO.borrarGuitarra(guit, guitarras)
     elif num == 5:
