@@ -1,4 +1,5 @@
 def menu():
+    """Menu que devuelve un numero para saber que acción se debe realizar"""
     action = ""
     while not isinstance(action, int):
         print("1. Añadir Guitarras")
@@ -19,6 +20,10 @@ def menu():
                 print("Debes insertar valores entre 1 y 6")
 
 def insertarGuitarra(id):
+    """Funcion para insetar una guitarra, 
+    se le pasa un id que viene del codigo principal
+    y finalmente devuelve una guitarra que se añadira en una lista
+    en el codigo principal"""
     guitarra = {}
     guitarra["ID"] = id
     marca = input("Introduce marca: ")
@@ -40,8 +45,10 @@ def insertarGuitarra(id):
     #         marca = input("Introduce marca: ")
     return guitarra
 
-# Metodo para reconocer que la cadena sea correcta
+# Función para reconocer que la cadena sea correcta
 def validarCadena(cadena):
+    """A esta función se le pasa una cadena de texto para comprobar que sea string
+    utilizado como condición para bucles while"""
     if cadena != None and not cadena.isdigit():
         return True
     else:
@@ -50,6 +57,7 @@ def validarCadena(cadena):
 
 #Función para convertir String a int forzando a que se inserte un numero finalmente
 def tryIntConvert(num):
+    """Esta función crea un bucle a partir de un supuesto numero,"""
     while not isinstance(num, int):
         try:
             num = int(input(""))
@@ -59,11 +67,14 @@ def tryIntConvert(num):
             return num
 
 def printGuitarra(guitarra):
+    """Función que muestra una guitarra"""
     print("")
     print("ID: ", guitarra["ID"], " Marca: ", guitarra["marca"], " Modelo: ", guitarra["modelo"])
     print("--------------")
         
 def buscar_guitarra(guitarras):
+    """Función que busca guitarras para mostrarla"""
+
     #Se comprueba que la lista de guitarras tenga contenido para sabes si podemos buscar algo o no
     if len(guitarras)!=0:
         print("")
@@ -105,10 +116,12 @@ def buscar_guitarra(guitarras):
         print("No hay guitarras para buscar")
 
 def mostrarTodas(guitarras):
+    """Función que muestra todas la guitarras"""
     for guitarra in guitarras:
        printGuitarra(guitarra)
 
 def modificarGuitarra(id, guitarras):
+    """Función para modficar guitarra"""
     if len(guitarras)!=0:
         for guitarra in guitarras:
             if guitarra["ID"] == id:
@@ -127,6 +140,7 @@ def modificarGuitarra(id, guitarras):
         print("No hay guitarras para buscar")
 
 def borrarGuitarra(id, guitarras):
+    """Función para borrar guitarra"""
     if len(guitarras)!=0:
         for guitarra in guitarras:
             if guitarra["ID"] == id:

@@ -13,25 +13,7 @@ import DAO
 # }
 
 
-def menu():
-    action = ""
-    while not isinstance(action, int):
-        print("1. Añadir Guitarras")
-        print("2. Buscar Guitarras")
-        print("3. Modificar Guitarras")
-        print("4. Eliminar Guitarras")
-        print("5. Mostrar Todas las Guitarras")
-        print("6. Salir")
-        try:
-            action = int(input(""))
-        except ValueError:
-            print("Debes insertar valores entre 1 y 6")
-        else:
-            if action > 0 and action <= 6:
-                return action
-            else:
-                action = ""
-                print("Debes insertar valores entre 1 y 6")
+
 guitarras = []
 id = 1 #Clave unica autoincremental
 num = 0
